@@ -1,0 +1,6 @@
+@Genbee.Source.WebAPI_HostAddress = http://localhost:5244
+
+GET {{Genbee.Source.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
