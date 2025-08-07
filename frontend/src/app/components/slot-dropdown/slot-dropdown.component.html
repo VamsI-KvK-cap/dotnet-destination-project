@@ -1,0 +1,9 @@
+<select [(ngModel)]="selectedSlot" *ngIf="!isLoading && !hasError">
+  <option *ngFor="let slot of slots" [value]="slot.id">{{ slot.name }}</option>
+</select>
+<div *ngIf="isLoading" class="spinner">
+  <span>Loading...</span>
+</div>
+<div *ngIf="hasError" class="error-message">
+  <span>Error loading slots. Please try again.</span>
+</div>

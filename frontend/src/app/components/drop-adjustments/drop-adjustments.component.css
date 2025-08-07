@@ -1,0 +1,104 @@
+.drop-adjustments-container {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.drop-adjustments-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #333;
+    text-align: center;
+}
+
+.drop-adjustments-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.drop-adjustments-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.drop-adjustments-item:hover {
+    background-color: #f1f1f1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.drop-adjustments-item-label {
+    font-size: 14px;
+    color: #555;
+    flex: 1;
+    word-wrap: break-word;
+}
+
+.drop-adjustments-item-value {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    text-align: right;
+    flex: 0 0 auto;
+}
+
+.drop-adjustments-footer {
+    margin-top: 16px;
+    text-align: right;
+}
+
+.drop-adjustments-footer button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.drop-adjustments-footer button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .drop-adjustments-container {
+        padding: 12px;
+        max-width: 100%;
+    }
+
+    .drop-adjustments-header {
+        font-size: 16px;
+    }
+
+    .drop-adjustments-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .drop-adjustments-item-value {
+        margin-top: 4px;
+        text-align: left;
+    }
+
+    .drop-adjustments-footer button {
+        width: 100%;
+    }
+}

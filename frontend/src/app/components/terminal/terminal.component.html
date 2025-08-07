@@ -1,0 +1,9 @@
+<label for="terminal-select">Select Terminal:</label>
+<select id="terminal-select" [(ngModel)]="selectedCashDeskId" *ngIf="terminals && terminals.length > 0; else noTerminals">
+  <option *ngFor="let terminal of terminals" [value]="terminal.id">
+    {{ terminal.name }}
+  </option>
+</select>
+<ng-template #noTerminals>
+  <p>No terminals available.</p>
+</ng-template>

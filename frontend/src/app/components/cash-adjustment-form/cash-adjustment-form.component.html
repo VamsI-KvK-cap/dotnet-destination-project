@@ -1,0 +1,100 @@
+<div class="cash-adjustment-form-container">
+  <h2>Cash Adjustment Form</h2>
+  <form #cashAdjustmentForm="ngForm" class="cash-adjustment-form">
+    <div class="form-group">
+      <label for="adjustmentType">Adjustment Type</label>
+      <select
+        id="adjustmentType"
+        name="adjustmentType"
+        [(ngModel)]="adjustmentType"
+        required
+        class="form-control"
+      >
+        <option value="" disabled>Select Adjustment Type</option>
+        <option *ngFor="let type of adjustmentTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+      <div *ngIf="cashAdjustmentForm.submitted && !adjustmentType" class="error-message">
+        Adjustment Type is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="cashDesk">Cash Desk</label>
+      <input
+        type="text"
+        id="cashDesk"
+        name="cashDesk"
+        [(ngModel)]="cashDesk"
+        required
+        class="form-control"
+        placeholder="Enter Cash Desk"
+      />
+      <div *ngIf="cashAdjustmentForm.submitted && !cashDesk" class="error-message">
+        Cash Desk is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="terminal">Terminal</label>
+      <input
+        type="text"
+        id="terminal"
+        name="terminal"
+        [(ngModel)]="terminal"
+        required
+        class="form-control"
+        placeholder="Enter Terminal"
+      />
+      <div *ngIf="cashAdjustmentForm.submitted && !terminal" class="error-message">
+        Terminal is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Amount</label>
+      <input
+        type="number"
+        id="amount"
+        name="amount"
+        [(ngModel)]="amount"
+        required
+        class="form-control"
+        placeholder="Enter Amount"
+      />
+      <div *ngIf="cashAdjustmentForm.submitted && !amount" class="error-message">
+        Amount is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Reason</label>
+      <textarea
+        id="reason"
+        name="reason"
+        [(ngModel)]="reason"
+        required
+        class="form-control"
+        placeholder="Enter Reason"
+      ></textarea>
+      <div *ngIf="cashAdjustmentForm.submitted && !reason" class="error-message">
+        Reason is required.
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="cashAdjustmentForm.invalid"
+        (click)="onSubmit()"
+      >
+        Submit
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

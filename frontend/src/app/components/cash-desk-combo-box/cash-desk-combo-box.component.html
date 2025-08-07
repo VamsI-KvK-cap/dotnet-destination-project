@@ -1,0 +1,10 @@
+<div *ngIf="cashDesks && cashDesks.length > 0">
+  <select>
+    <option *ngFor="let cashDesk of cashDesks" [value]="cashDesk.id">
+      {{ cashDesk.name }}
+    </option>
+  </select>
+</div>
+<div *ngIf="!cashDesks || cashDesks.length === 0">
+  <p>No cash desks available.</p>
+</div>

@@ -1,0 +1,23 @@
+<div class="user-input-validation">
+  <form [formGroup]="validationForm">
+    <div class="form-group">
+      <label for="cashDeskId">Cash Desk ID:</label>
+      <input type="text" id="cashDeskId" formControlName="cashDeskId" class="form-control" />
+      <div *ngIf="validationForm.get('cashDeskId')?.invalid && validationForm.get('cashDeskId')?.touched" class="text-danger">
+        Cash Desk ID is required.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="slotMachineId">Slot Machine ID:</label>
+      <input type="text" id="slotMachineId" formControlName="slotMachineId" class="form-control" />
+      <div *ngIf="validationForm.get('slotMachineId')?.invalid && validationForm.get('slotMachineId')?.touched" class="text-danger">
+        Slot Machine ID is required.
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="validateInputs()">Validate</button>
+  </form>
+  <div class="validation-results">
+    <p *ngIf="validationSuccess" class="text-success">Validation successful!</p>
+    <p *ngIf="validationError" class="text-danger">{{ validationError }}</p>
+  </div>
+</div>
