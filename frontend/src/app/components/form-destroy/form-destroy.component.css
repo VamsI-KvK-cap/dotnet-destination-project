@@ -1,0 +1,48 @@
+button {
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+button:active {
+  background-color: #003f7f;
+  transform: scale(1);
+}
+
+button:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+.status-message {
+  font-size: 14px;
+  color: #333333;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.status-message.success {
+  color: #28a745;
+  border-color: #c3e6cb;
+  background-color: #d4edda;
+}
+
+.status-message.error {
+  color: #dc3545;
+  border-color: #f5c6cb;
+  background-color: #f8d7da;
+}

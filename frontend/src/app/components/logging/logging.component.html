@@ -1,0 +1,52 @@
+<div class="logging-container">
+  <form #loggingForm="ngForm" (ngSubmit)="logAction(loggingForm)">
+    <div class="form-group">
+      <label for="actionType">Action Type:</label>
+      <input
+        type="text"
+        id="actionType"
+        name="actionType"
+        class="form-control"
+        [(ngModel)]="actionType"
+        #actionTypeModel="ngModel"
+        required
+      />
+      <div *ngIf="actionTypeModel.invalid && actionTypeModel.touched" class="error-message">
+        Action Type is required.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="userId">User ID:</label>
+      <input
+        type="text"
+        id="userId"
+        name="userId"
+        class="form-control"
+        [(ngModel)]="userId"
+        #userIdModel="ngModel"
+        required
+      />
+      <div *ngIf="userIdModel.invalid && userIdModel.touched" class="error-message">
+        User ID is required.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="details">Details:</label>
+      <textarea
+        id="details"
+        name="details"
+        class="form-control"
+        [(ngModel)]="details"
+        #detailsModel="ngModel"
+        required
+      ></textarea>
+      <div *ngIf="detailsModel.invalid && detailsModel.touched" class="error-message">
+        Details are required.
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="loggingForm.invalid">Log Action</button>
+    <div *ngIf="submissionFeedback" class="feedback-message">
+      {{ submissionFeedback }}
+    </div>
+  </form>
+</div>

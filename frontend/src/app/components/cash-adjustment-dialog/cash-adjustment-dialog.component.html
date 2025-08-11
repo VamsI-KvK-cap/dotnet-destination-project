@@ -1,0 +1,135 @@
+<div class="cash-adjustment-dialog" role="dialog" aria-labelledby="dialog-title" aria-modal="true">
+  <h2 id="dialog-title" class="dialog-title">Cash Adjustment</h2>
+
+  <form #form="ngForm">
+    <!-- Adjustment Type Radio Buttons -->
+    <div class="form-group">
+      <label>Adjustment Type:</label>
+      <div *ngFor="let adjustmentType of adjustmentTypes">
+        <input
+          type="radio"
+          [value]="adjustmentType.value"
+          name="adjustmentType"
+          [(ngModel)]="selectedAdjustmentType"
+          aria-label="{{ adjustmentType.label }}"
+          required
+        />
+        {{ adjustmentType.label }}
+      </div>
+      <div *ngIf="!selectedAdjustmentType" class="validation-message">
+        Please select an adjustment type.
+      </div>
+    </div>
+
+    <!-- Affectation Type Radio Buttons -->
+    <div class="form-group">
+      <label>Affectation Type:</label>
+      <div *ngFor="let affectationType of affectationTypes">
+        <input
+          type="radio"
+          [value]="affectationType.value"
+          name="affectationType"
+          [(ngModel)]="selectedAffectationType"
+          aria-label="{{ affectationType.label }}"
+          required
+        />
+        {{ affectationType.label }}
+      </div>
+      <div *ngIf="!selectedAffectationType" class="validation-message">
+        Please select an affectation type.
+      </div>
+    </div>
+
+    <!-- Cash Desk Dropdown -->
+    <div class="form-group">
+      <label for="cashDesk">Cash Desk ID:</label>
+      <select
+        id="cashDesk"
+        [(ngModel)]="selectedCashDeskId"
+        name="cashDesk"
+        aria-required="true"
+        required
+      >
+        <option *ngFor="let cashDesk of cashDesks" [value]="cashDesk.id">
+          {{ cashDesk.name }}
+        </option>
+      </select>
+      <div *ngIf="!selectedCashDeskId" class="validation-message">
+        Please select a cash desk ID.
+      </div>
+    </div>
+
+    <!-- Terminal Dropdown -->
+    <div class="form-group">
+      <label for="terminal">Terminal ID:</label>
+      <select
+        id="terminal"
+        [(ngModel)]="selectedTerminalId"
+        name="terminal"
+        aria-required="true"
+        required
+      >
+        <option *ngFor="let terminal of terminals" [value]="terminal.id">
+          {{ terminal.name }}
+        </option>
+      </select>
+      <div *ngIf="!selectedTerminalId" class="validation-message">
+        Please select a terminal ID.
+      </div>
+    </div>
+
+    <!-- Slot Dropdown -->
+    <div class="form-group">
+      <label for="slot">Slot ID:</label>
+      <select
+        id="slot"
+        [(ngModel)]="selectedSlotId"
+        name="slot"
+        aria-required="true"
+        required
+      >
+        <option *ngFor="let slot of slots" [value]="slot.id">
+          {{ slot.name }}
+        </option>
+      </select>
+      <div *ngIf="!selectedSlotId" class="validation-message">
+        Please select a slot ID.
+      </div>
+    </div>
+
+    <!-- Text Input Field -->
+    <div class="form-group">
+      <label for="additionalInput">Additional Input:</label>
+      <input
+        type="text"
+        id="additionalInput"
+        [(ngModel)]="additionalInput"
+        name="additionalInput"
+        aria-required="true"
+        required
+      />
+      <div *ngIf="!additionalInput" class="validation-message">
+        This field is required.
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-group">
+      <button
+        type="button"
+        (click)="onOk()"
+        [disabled]="!form.valid"
+        aria-label="Confirm"
+      >
+        OK
+      </button>
+      <button
+        type="button"
+        (click)="onCancel()"
+        aria-label="Cancel"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

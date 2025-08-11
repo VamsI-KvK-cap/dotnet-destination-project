@@ -1,0 +1,44 @@
+<div class="adjustment-dialog">
+  <h2>Adjustment Dialog</h2>
+  
+  <div class="form-group">
+    <label for="cashDesk">Select Cash Desk:</label>
+    <select id="cashDesk" [(ngModel)]="selectedCashDesk" class="form-control">
+      <option *ngFor="let cashDesk of cashDesks" [value]="cashDesk">{{ cashDesk }}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="slotMachine">Select Slot Machine:</label>
+    <select id="slotMachine" [(ngModel)]="selectedSlotMachine" class="form-control">
+      <option *ngFor="let slotMachine of slotMachines" [value]="slotMachine">{{ slotMachine }}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Transaction Type:</label>
+    <div class="radio-group">
+      <label>
+        <input type="radio" name="transactionType" [(ngModel)]="transactionType" value="credit"> Credit
+      </label>
+      <label>
+        <input type="radio" name="transactionType" [(ngModel)]="transactionType" value="debit"> Debit
+      </label>
+    </div>
+  </div>
+
+  <div class="form-group" *ngIf="transactionType === 'credit'">
+    <label for="creditAmount">Credit Amount:</label>
+    <input id="creditAmount" type="number" [(ngModel)]="creditAmount" class="form-control">
+  </div>
+
+  <div class="form-group" *ngIf="transactionType === 'debit'">
+    <label for="debitAmount">Debit Amount:</label>
+    <input id="debitAmount" type="number" [(ngModel)]="debitAmount" class="form-control">
+  </div>
+
+  <div class="button-group">
+    <button (click)="onConfirm()" class="btn btn-primary">OK</button>
+    <button (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+  </div>
+</div>

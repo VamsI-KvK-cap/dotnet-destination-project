@@ -1,0 +1,26 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Slot ID</th>
+      <th>Slot Name</th>
+      <th>Slot Type</th>
+      <th>History Date</th>
+      <th>Future Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngIf="slots && slots.length === 0">
+      <td colspan="5">No data available</td>
+    </tr>
+    <tr *ngFor="let slot of slots">
+      <td>{{ slot.id }}</td>
+      <td>{{ slot.name }}</td>
+      <td>{{ slot.type }}</td>
+      <td>{{ slot.historyDate }}</td>
+      <td>{{ slot.futureDate }}</td>
+    </tr>
+  </tbody>
+</table>
+<div *ngIf="errorMessage" class="error-message">
+  {{ errorMessage }}
+</div>
